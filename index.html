@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>El Sistema Solar en tu aula · RA · Universidad Veracruzana</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+  :root{ --teal:#0F766E; --amber:#B45309; --slate:#1E293B; --line:#CBD5E1; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+        color:var(--slate); background:#F8FAFC; }
+  header{ background:var(--teal); color:#fff; padding:18px 20px; }
+  header h1{ margin:0; font-size:1.15rem; letter-spacing:.2px; }
+  header p{ margin:6px 0 0; font-size:.86rem; opacity:.92; }
+  main{ max-width:900px; margin:0 auto; padding:16px 18px 48px; }
+  model-viewer{ width:100%; height:62vh; min-height:340px; background:#0B1220; border-radius:12px;
+                --poster-color:transparent; }
+  .barra{ display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 4px; }
+  button{ font:inherit; font-size:.87rem; padding:9px 14px; border-radius:8px; border:1px solid var(--line);
+          background:#fff; color:var(--slate); cursor:pointer; }
+  button:hover{ border-color:var(--teal); color:var(--teal); }
+  #btn-ar{ background:var(--amber); border-color:var(--amber); color:#fff; font-weight:600; }
+  .nota{ font-size:.82rem; color:#475569; margin-top:10px; }
+  h2{ font-size:1rem; margin:26px 0 8px; color:var(--teal); }
+  ol{ padding-left:20px; } li{ margin-bottom:7px; font-size:.92rem; line-height:1.5; }
+  .leyenda{ display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; font-size:.82rem; }
+  .leyenda span{ display:flex; align-items:center; gap:6px; }
+  .punto{ width:12px; height:12px; border-radius:50%; display:inline-block; }
+  footer{ border-top:1px solid var(--line); margin-top:28px; padding-top:14px; font-size:.78rem; color:#64748B; }
+  .hot{ background:rgba(15,118,110,.92); color:#fff; font-size:.7rem; padding:3px 7px; border-radius:6px;
+        white-space:nowrap; border:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>El Sistema Solar en tu aula</h1>
+  <p>Experiencia de Realidad Aumentada · Geografía Física · Universidad Veracruzana, Facultad de Economía</p>
+</header>
+
+<main>
+  <model-viewer
+      id="visor"
+      src="sistema_sol_tierra.glb"
+      alt="Escena tridimensional del par Sol-Tierra con la órbita terrestre, el plano de la eclíptica y el eje inclinado 23.5 grados en solsticios y equinoccios"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      ar-scale="auto"
+      ar-placement="floor"
+      camera-controls
+      touch-action="pan-y"
+      auto-rotate
+      auto-rotate-delay="1200"
+      rotation-per-second="8deg"
+      shadow-intensity="0.9"
+      exposure="1.1"
+      camera-orbit="42deg 62deg 9m"
+      min-camera-orbit="auto 0deg auto"
+      environment-image="neutral">
+
+    <button slot="hotspot-jun" class="hot" data-position="2 0.35 0" data-normal="0 1 0">Solsticio de junio</button>
+    <button slot="hotspot-sep" class="hot" data-position="0 0.28 2" data-normal="0 1 0">Equinoccio de septiembre</button>
+    <button slot="hotspot-dic" class="hot" data-position="-2 0.35 0" data-normal="0 1 0">Solsticio de diciembre</button>
+    <button slot="hotspot-mar" class="hot" data-position="0 0.28 -2" data-normal="0 1 0">Equinoccio de marzo</button>
+
+    <button slot="ar-button" id="btn-ar">Ver en Realidad Aumentada</button>
+  </model-viewer>
+
+  <div class="barra">
+    <button onclick="document.getElementById('visor').cameraOrbit='0deg 90deg 9m'">Vista desde la eclíptica</button>
+    <button onclick="document.getElementById('visor').cameraOrbit='0deg 0deg 9m'">Vista cenital</button>
+    <button onclick="document.getElementById('visor').cameraOrbit='42deg 62deg 5m'">Acercar a la Tierra</button>
+    <button onclick="document.getElementById('visor').resetTurntableRotation(0)">Reiniciar</button>
+  </div>
+
+  <div class="leyenda">
+    <span><i class="punto" style="background:#FFBE3C"></i> Sol</span>
+    <span><i class="punto" style="background:#3C82C8"></i> Tierra en las cuatro posiciones clave</span>
+    <span><i class="punto" style="background:#E15A46"></i> Eje terrestre (inclinación de 23.5°)</span>
+    <span><i class="punto" style="background:#C8C8D2"></i> Órbita y plano de la eclíptica</span>
+  </div>
+
+  <p class="nota">El eje aparece siempre inclinado en la misma dirección: ese paralelismo, y no la distancia al Sol,
+  es lo que produce las estaciones. Gira la escena hasta ver la órbita de canto para comprobarlo.</p>
+
+  <h2>Ruta de la actividad</h2>
+  <ol>
+    <li>Toca <strong>Ver en Realidad Aumentada</strong>, apunta al piso del aula y coloca la escena.</li>
+    <li>Camina alrededor y observa el sistema desde el plano de la eclíptica.</li>
+    <li>Compara las cuatro posiciones de la Tierra e identifica los solsticios y los equinoccios.</li>
+    <li>Verifica que el eje mantiene la misma orientación en todo el recorrido orbital.</li>
+    <li>Determina qué hemisferio recibe la radiación más directa en cada posición.</li>
+    <li>Calcula el ángulo de incidencia solar al mediodía en Xalapa (19.5° N) para los solsticios y los equinoccios.</li>
+    <li>Sube tu captura de pantalla, tu memoria de cálculo y tu nota técnica a Eminus.</li>
+  </ol>
+
+  <h2>Si tu equipo no abre el modo RA</h2>
+  <p class="nota">La escena funciona igual en 3D con el dedo o el ratón. El modo de Realidad Aumentada requiere
+  Android con ARCore o iPhone/iPad con iOS 12 o superior.</p>
+
+  <footer>
+    Recurso elaborado para la propuesta de escuela inteligente · Geografía Física ·
+    Licenciatura en Geografía, Facultad de Economía, Región Xalapa.
+    Modelo tridimensional de elaboración propia. Las proporciones de tamaño y distancia
+    no están a escala: se ajustaron con fines didácticos para hacer visible la inclinación del eje.
+  </footer>
+</main>
+
+</body>
+</html>
